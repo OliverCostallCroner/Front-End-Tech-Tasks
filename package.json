@@ -9,7 +9,8 @@
   "scripts": {
     "test": "vitest",
     "dev": "wrangler dev",
-    "publish": "wrangler publish"
+    "publish": "wrangler publish",
+    "preview": "vite build && npm run dev"
   },
   "keywords": [],
   "author": "",
