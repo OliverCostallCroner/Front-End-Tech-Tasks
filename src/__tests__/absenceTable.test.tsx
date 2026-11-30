@@ -12,8 +12,8 @@ describe('Absence Table', () => {
             "days": 18,
             "absenceType": "ANNUAL_LEAVE",
             "employee": {
-                "firstName": "Amiah",
-                "lastName": "Fenton",
+                "firstName": "Jabez",
+                "lastName": "Nasser",
                 "id": "6ebff517-f398-4d23-9ed3-a0f14bfa3858"
             },
             "approved": true
@@ -65,5 +65,11 @@ describe('Absence Table', () => {
         expect(await screen.getByTestId('table-row-0')).toBeInTheDocument();
         expect(await screen.getByTestId('table-row-1')).toBeInTheDocument();
         expect(await screen.getByTestId('table-row-2')).toBeInTheDocument();
+    })
+
+    test('Name formatting', async () => {
+        render(<AbsenceTable data={mockAbsences} />);
+
+        expect(await screen.getAllByTestId('Jabez Nasser')).toHaveLength(3);
     })
 })
