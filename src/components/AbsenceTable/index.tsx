@@ -9,7 +9,7 @@ export const AbsenceTable = ({data} : {data : absence[]}) => {
     const [filterName, setFilterName] = useState("");
 
     const sortedData = useMemo(() => {
-        const dataCopy = [...data]
+        const dataCopy = [...data].filter((item) => filterName == "" || filterName == item.employee.firstName + " " + item.employee.lastName)
 
         if(sortBy == "employeeName"){
             return dataCopy.sort((a,b) => StringCompare(a.employee.firstName, b.employee.firstName))
@@ -26,7 +26,7 @@ export const AbsenceTable = ({data} : {data : absence[]}) => {
         else{
             return dataCopy
         }
-    }, [data, sortBy])
+    }, [data, sortBy, filterName])
 
     return(
         <table className="absence-table">
@@ -45,6 +45,7 @@ export const AbsenceTable = ({data} : {data : absence[]}) => {
                     <AbsenceRow absence={absence} setFilterName={setFilterName} key={`absence-${absence.id}`}/>
                 ))}
             </tbody>
+            { filterName != "" && <button onClick={() => setFilterName("")} title="Clear Employee Filter">Clear Filter</button>}
         </table>
     )
 }
