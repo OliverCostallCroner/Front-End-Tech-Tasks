@@ -1,7 +1,11 @@
+import { useState } from "react";
 import { absence } from "../../lib/types";
 import { AbsenceRow } from "./AbsenceRow";
 
 export const AbsenceTable = ({data} : {data : absence[]}) => {
+    const [sortedData, setSortedData] = useState(data);
+    const [sortBy, setSortBy] = useState("");
+
     return(
         <table className="absence-table">
             <thead>
