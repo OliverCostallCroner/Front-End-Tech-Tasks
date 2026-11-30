@@ -17,7 +17,14 @@ export const AbsenceRow = ({absence, setFilterName} : {absence : absence, setFil
     },[])
     return(
         <tr key={`absence-${absence.id}`} className={conflict ? "conflict" : ""}>
-            <td><button onClick={() => setFilterName(absence.employee.firstName + " " + absence.employee.lastName)} title="Filter to this employee">{absence.employee.firstName + " " + absence.employee.lastName}</button></td>
+            <td>
+                <button 
+                    onClick={() => setFilterName(absence.employee.firstName + " " + absence.employee.lastName)} 
+                    title="Filter to this employee"
+                >
+                    {absence.employee.firstName + " " + absence.employee.lastName}
+                </button>
+            </td>
             <td>{FormatDate(startDate)}</td>
             <td>{FormatDate(endDate)}</td>
             <td>{absence.absenceType}</td>
