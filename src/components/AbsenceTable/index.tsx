@@ -32,10 +32,10 @@ export const AbsenceTable = ({data} : {data : absence[]}) => {
         <table className="absence-table">
             <thead>
                 <tr>
-                    <th>Employee <button onClick={() => setSortBy("employeeName")}>Sort</button></th>
-                    <th>Start Date <button onClick={() => setSortBy("startDate")}>Sort</button></th>
-                    <th>End Date <button onClick={() => setSortBy("endDate")}>Sort</button></th>
-                    <th>Absence Type <button onClick={() => setSortBy("absenceType")}>Sort</button></th>
+                    <th><button title="Click To Sort" onClick={() => setSortBy("employeeName")}>Employee</button></th>
+                    <th><button title="Click To Sort" onClick={() => setSortBy("startDate")}>Start Date</button></th>
+                    <th><button title="Click To Sort" onClick={() => setSortBy("endDate")}>End Date</button></th>
+                    <th><button title="Click To Sort" onClick={() => setSortBy("absenceType")}>Absence Type</button></th>
                     <th>Status</th>
                     <th>Conflict</th>
                 </tr>

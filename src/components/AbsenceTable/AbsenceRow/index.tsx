@@ -21,6 +21,7 @@ export const AbsenceRow = ({absence, setFilterName} : {absence : absence, setFil
             <td>
                 <button 
                     onClick={() => setFilterName(absence.employee.id)} 
+                    className="employee-filter-button"
                     title="Filter to this employee"
                     data-testid = {absence.employee.firstName + " " + absence.employee.lastName}
                 >
