@@ -20,7 +20,7 @@ export const AbsenceRow = ({absence, setFilterName} : {absence : absence, setFil
         <tr key={`absence-${absence.id}`} className={conflict ? "conflict" : ""} data-testid={`table-row-${absence.id}`}>
             <td>
                 <button 
-                    onClick={() => setFilterName(absence.employee.firstName + " " + absence.employee.lastName)} 
+                    onClick={() => setFilterName(absence.employee.id)} 
                     title="Filter to this employee"
                     data-testid = {absence.employee.firstName + " " + absence.employee.lastName}
                 >

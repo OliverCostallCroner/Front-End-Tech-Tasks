@@ -9,7 +9,7 @@ export const AbsenceTable = ({data} : {data : absence[]}) => {
     const [filterName, setFilterName] = useState("");
 
     const sortedData = useMemo(() => {
-        const dataCopy = [...data].filter((item) => filterName == "" || filterName == item.employee.firstName + " " + item.employee.lastName)
+        const dataCopy = [...data].filter((item) => filterName == "" || filterName == item.employee.id)
 
         if(sortBy == "employeeName"){
             return dataCopy.sort((a,b) => StringCompare(a.employee.firstName, b.employee.firstName))
