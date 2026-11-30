@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
+import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { absence } from "../../../lib/types"
 import { FormatDate } from "../../../lib/utils/formatDate"
 import { AddDays } from "../../../lib/utils/addDays";
 
-export const AbsenceRow = ({absence} : {absence : absence}) => {
+export const AbsenceRow = ({absence, setFilterName} : {absence : absence, setFilterName: Dispatch<SetStateAction<string>>}) => {
     const [conflict, setConflict] = useState<boolean>(false);
     const startDate = new Date(absence.startDate);
     const endDate = AddDays(startDate, absence.days)
@@ -17,7 +17,7 @@ export const AbsenceRow = ({absence} : {absence : absence}) => {
     },[])
     return(
         <tr key={`absence-${absence.id}`} className={conflict ? "conflict" : ""}>
-            <td>{absence.employee.firstName + " " + absence.employee.lastName}</td>
+            <td><button onClick={() => setFilterName(absence.employee.firstName + " " + absence.employee.lastName)}>{absence.employee.firstName + " " + absence.employee.lastName}</button></td>
             <td>{FormatDate(startDate)}</td>
             <td>{FormatDate(endDate)}</td>
             <td>{absence.absenceType}</td>

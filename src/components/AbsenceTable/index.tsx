@@ -6,6 +6,7 @@ import { AddDays } from "../../lib/utils/addDays";
 
 export const AbsenceTable = ({data} : {data : absence[]}) => {
     const [sortBy, setSortBy] = useState("");
+    const [filterName, setFilterName] = useState("");
 
     const sortedData = useMemo(() => {
         const dataCopy = [...data]
@@ -41,7 +42,7 @@ export const AbsenceTable = ({data} : {data : absence[]}) => {
             </thead>
             <tbody>
                 {sortedData.map((absence) => (
-                    <AbsenceRow absence={absence} key={`absence-${absence.id}`}/>
+                    <AbsenceRow absence={absence} setFilterName={setFilterName} key={`absence-${absence.id}`}/>
                 ))}
             </tbody>
         </table>
