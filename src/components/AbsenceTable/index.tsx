@@ -8,6 +8,10 @@ export const AbsenceTable = ({data} : {data : absence[]}) => {
     const [sortBy, setSortBy] = useState("");
 
     useEffect(() => {
+        setSortedData([...data])
+    },[data])
+
+    useEffect(() => {
         if(sortBy == "employeeName"){
             setSortedData([...data.sort((a,b) => StringCompare(a.employee.firstName, b.employee.firstName))])
         }
