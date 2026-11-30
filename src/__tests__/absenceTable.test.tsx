@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, test, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { render, screen } from "@testing-library/react";
 import { AbsenceTable } from '../components/AbsenceTable';
 import { absence } from '../lib/types';
@@ -44,6 +44,7 @@ describe('Absence Table', () => {
         },
     ]
 
+    //Mock conflicts fetch to prevent errors
     beforeEach(() => {
         global.fetch = vi.fn(() =>
         Promise.resolve({
@@ -57,7 +58,7 @@ describe('Absence Table', () => {
         vi.restoreAllMocks();
     });
 
-    it('Row Render', async () => {
+    test('Row Render', async () => {
 
         render(<AbsenceTable data={mockAbsences} />);
 
