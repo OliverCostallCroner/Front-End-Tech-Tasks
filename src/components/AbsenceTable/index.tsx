@@ -1,24 +1,24 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { absence } from "../../lib/types";
 import { AbsenceRow } from "./AbsenceRow";
 import { StringCompare } from "../../lib/utils/stringCompare";
 
 export const AbsenceTable = ({data} : {data : absence[]}) => {
-    const [sortedData, setSortedData] = useState<absence[]>([]);
     const [sortBy, setSortBy] = useState("");
 
-    useEffect(() => {
-        setSortedData([...data])
-    },[data])
+    const sortedData = useMemo(() => {
+        const dataCopy = [...data]
 
-    useEffect(() => {
         if(sortBy == "employeeName"){
-            setSortedData([...data.sort((a,b) => StringCompare(a.employee.firstName, b.employee.firstName))])
+            return dataCopy.sort((a,b) => StringCompare(a.employee.firstName, b.employee.firstName))
         }
         if(sortBy == "absenceType"){
-            setSortedData([...data.sort((a,b) => StringCompare(a.absenceType, b.absenceType))])
+            return dataCopy.sort((a,b) => StringCompare(a.absenceType, b.absenceType))
         }
-    },[sortBy])
+        else{
+            return dataCopy
+        }
+    }, [data, sortBy])
 
     return(
         <table className="absence-table">
